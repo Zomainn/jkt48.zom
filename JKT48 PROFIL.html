@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" />
+
+<title>Profil Member JKT48</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+@font-face{
+    font-family:'Rutan';
+    src:url('/fonts/RutanTrial-DemiBold-uploaded-63b6277f18e27.otf') format('opentype');
+}
+
+@font-face{
+    font-family:'RutanRegular';
+    src:url('/fonts/RutanTrial-Regular-uploaded-63b62780047fd.otf') format('opentype');
+}
+
+body{
+    background: white;
+    font-family:'RutanRegular',sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(0,0,0,.05);
+    box-shadow: 0 4px 18px rgba(0,0,0,.04);
+    z-index:1000;
+}
+
+.nav-title{
+    font-family:'Rutan';
+    font-size:19px;
+    background:linear-gradient(90deg, #FC3588);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ================= CONTENT ================= */
+.container{
+    padding:60px 10px 20px;
+}
+
+.page-title{
+    font-size:15px;
+    font-family:'Rutan';
+    text-align: center;
+    color:#444;
+    margin-bottom:10px;
+}
+
+.card{
+  position:relative;
+  width:220px;
+  margin:auto;
+  aspect-ratio:256 / 361;
+  overflow:visible;
+}
+
+.img-wrapper{
+  position:absolute;
+  inset:0;
+}
+
+.card-outline{
+  position:absolute;
+  top:-0.9px;
+  left:-9px;
+  right:-9px;
+  bottom:-1px;
+  border:1px solid #E20514; 
+  z-index:0;
+  transition: border-color 0.5s ease;
+}
+
+.member{
+  position:absolute;
+  top:6%;
+  left:5%;
+  width:89%;
+  height:90%;
+  object-fit:cover;
+  z-index:1;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  left:5%;
+  bottom:5%;
+  width:89%;
+  height:20%;
+  background:linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0));
+  z-index:3;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("/Asset/border.png") center center / 100% 95% no-repeat;
+  z-index:4;
+  pointer-events:none;
+}
+
+.member-label{
+    margin-top:15px;
+    margin-bottom: -10px;
+    font-size:18px;
+    font-family:'Rutan';
+    color:#333;
+}
+
+.member-name{
+    color:#E20514; 
+    font-size:25px;
+    font-family:'Rutan';
+    margin-bottom:10px;
+    transition: color 0.5s ease;
+}
+
+.line{
+    border-top:1px solid #ccc;
+    margin:10px 0 15px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px 29px;
+}
+
+.info-item{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.icon-box{
+    width:36px;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F7E6E9;
+    border-radius:10px;
+    flex-shrink:0;
+}
+
+.icon-box .material-icons{
+    color:#E20514;
+    font-size:25px;
+}
+
+.info-title{
+    font-family:'Rutan';
+    font-size:14px;
+    line-height: 19px;
+    color:#222;
+    margin-bottom:-1px;
+}
+
+.info-value{
+    font-size:12px;
+    margin-top: 2px;
+    color:#555;
+    font-family:'RutanRegular';
+}
+
+.section-title{
+    font-family:'Rutan';
+    font-size:18px;
+    color:#444;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.jikoshokai{
+    background:white;
+    border:1px solid #ff6666;
+    border-radius:18px;
+    padding:18px;
+    text-align:center;
+    font-family:'RutanRegular';
+    font-style:italic;
+    line-height:20px;
+    font-size:16px;
+    color:#444;
+}
+
+.senbatsu-wrapper{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    background:white;
+    border:1px solid #ff6666;
+    border-radius:18px;
+    padding:12px;
+}
+
+.senbatsu-card{
+    aspect-ratio:1/1;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #eee;
+}
+
+.senbatsu-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* ================= DROPDOWN STYLE ================= */
+.team-dropdown{
+  width:90%;
+  margin:0 auto 20px;
+  position:relative;
+  text-align:left;
+  z-index: 100;
+}
+
+.dropdown-selected{
+  background:#fff;
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  font-size:15px;
+  font-family:'RutanRegular';
+  color:#E20514;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+  transition:.3s ease;
+}
+
+.dropdown-selected:active{
+  transform:scale(.98);
+}
+
+.arrow{
+  width:24px;
+  height:24px;
+  color:#999;
+  transition:.35s ease;
+}
+
+.team-dropdown.open .arrow{
+  transform:rotate(180deg);
+}
+
+.dropdown-menu{
+  position: absolute;
+  width: 100%;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  margin-top:8px;
+  background:#fff;
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+  box-shadow:0 5px 18px rgba(0,0,0,.08);
+  transition: max-height .45s ease, opacity .3s ease;
+}
+
+.team-dropdown.open .dropdown-menu{
+  max-height:500px;
+  opacity:1;
+  overflow-y: auto;
+}
+
+/* Struktur Pengelompokan Tim Accordion */
+.team-group{
+  border-bottom:1px solid #eee;
+}
+
+.team-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 16px;
+  font-family:'RutanRegular';
+  font-size:16px;
+  cursor:pointer;
+}
+
+.team-arrow{
+  width:24px;
+  height:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:currentColor;
+  transition: transform .35s ease, opacity .25s ease;
+}
+
+.team-arrow svg{
+  width:18px;
+  height:18px;
+}
+
+.team-group.open .team-arrow{
+  transform:rotate(180deg);
+}
+
+.member-preview{
+  max-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  opacity:0;
+  padding:0 16px;
+  transition: max-height .45s ease, opacity .35s ease, padding .35s ease;
+}
+
+.team-group.open .member-preview{
+  max-height:180px;
+  opacity:1;
+  padding:0 16px 12px;
+}
+
+.member-option{
+  padding:10px 0;
+  color:#555;
+  cursor:pointer;
+  border-bottom:1px solid #ececec;
+  opacity:0;
+  transform:translateY(-8px);
+  transition: color .25s ease, transform .3s ease, opacity .3s ease, padding-left .25s ease;
+}
+
+.member-option:last-child{
+  border-bottom:none;
+}
+
+.team-group.open .member-option{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.member-option:hover,
+.member-option:active{
+  color:#E20514;
+  padding-left:8px;
+}
+
+/* Warna Label Per Tim */
+.team-header.love, .member-option.love-item:hover { color:#E20785; }
+.team-header.dream, .member-option.dream-item:hover { color:#00A4A5; }
+.team-header.passion, .member-option.passion-item:hover { color:#F69220; }
+.team-header.trainee, .member-option.trainee-item:hover { color:#C47878; }
+.team-header.virtual, .member-option.virtual-item:hover { color:#3D6CFF; }
+.team-header.all, .member-option.all-item:hover { color:#E20514; }
+
+.quote-mark{
+    font-size:34px;
+    font-family:Georgia, serif;
+    color:#E20514;
+    line-height:0;
+    opacity:.8;
+}
+
+.quote-mark.open{ margin-right:4px; vertical-align:-8px; }
+.quote-mark.close{ margin-left:4px; vertical-align:-8px; }
+
+/* ================= ANIMASI ================= */
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(20px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.page-title, .team-dropdown, .card, .member-label, .member-name, .info-grid, .section-title, .jikoshokai, .senbatsu-wrapper{
+  opacity:0;
+  animation:fadeUp .6s ease forwards;
+}
+.page-title{ animation-delay:.05s; }
+.team-dropdown{ animation-delay:.1s; }
+.card{ animation-delay:.2s; }
+.member-label{ animation-delay:.3s; }
+.member-name{ animation-delay:.35s; }
+.info-grid{ animation-delay:.45s; }
+.section-title{ animation-delay:.55s; }
+.jikoshokai{ animation-delay:.65s; }
+.senbatsu-wrapper{ animation-delay:.75s; }
+
+.line{
+    border-top:1px solid #ccc;
+    margin:10px 0 15px;
+    transform:scaleX(0);
+    transform-origin:left;
+    animation:lineReveal .7s ease forwards;
+}
+
+@keyframes lineReveal{
+    from{ transform:scaleX(0); opacity:0; }
+    to{ transform:scaleX(1); opacity:1; }
+}
+.line:nth-of-type(1){ animation-delay:.25s; }
+.line:nth-of-type(2){ animation-delay:.55s; }
+
+/* ================= FOOTER ================= */
+.footer{
+  margin-top:10px;
+  padding:20px;
+  background:#f3f3f3;
+  text-align:center;
+  border-top:1px solid rgba(0,0,0,.08);
+  box-shadow: 0 -10px 30px rgba(0,0,0,.15);
+}
+
+.footer p{
+  margin:0;
+  font-family:'RutanRegular';
+  font-size:12px;
+  font-weight:300;
+  color:#111;
+  line-height:1.5;
+}
+
+/* Hamburger Menu & Sidebar */
+.hamburger{
+  position:absolute;
+  top:13px;
+  left:15px;
+  width:30px;
+  height:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  z-index:1001;
+}
+
+.hamburger span{
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg, #FC3588, #FF7729);
+  border-radius:50px;
+  transition:.35s ease;
+}
+
+.hamburger.active span:nth-child(1){ transform: translateY(10px) rotate(45deg); }
+.hamburger.active span:nth-child(2){ opacity:0; transform:scale(0); }
+.hamburger.active span:nth-child(3){ transform: translateY(-10px) rotate(-45deg); }
+
+.sidebar{
+  position:fixed;
+  top:50px;
+  left:0;
+  width:240px;
+  height:calc(100vh - 50px);
+  background:#fff;
+  transform:translateX(-100%);
+  transition: transform .45s cubic-bezier(.22,.61,.36,1);
+  z-index:999;
+  box-shadow: 0 10px 40px rgba(0,0,0,.12);
+}
+
+.sidebar.show{ transform:translateX(0); }
+
+.sidebar-header{
+  padding:8px 20px;
+  font-family:'Rutan';
+  font-size:20px;
+  background:linear-gradient(90deg, #FC3588, #FF7729);
+  color:white;
+}
+
+.sidebar a{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 22px;
+  color:#333;
+  text-decoration:none;
+  opacity:0;
+  transform:translateX(-25px);
+  transition: background .25s ease, transform .2s ease, padding-left .25s ease, opacity .4s ease;
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.sidebar.show a{ opacity:1; transform:translateX(0); }
+.sidebar.show a:nth-child(2){ transition-delay:.05s; }
+.sidebar.show a:nth-child(3){ transition-delay:.10s; }
+.sidebar.show a:nth-child(4){ transition-delay:.15s; }
+.sidebar.show a:nth-child(5){ transition-delay:.20s; }
+.sidebar.show a:nth-child(6){ transition-delay:.25s; }
+
+.sidebar a:hover{ padding-left:28px; color:#FC3588; background:rgba(252,53,136,.06); }
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  visibility:hidden;
+  transition:.35s ease;
+  z-index:998;
+}
+.menu-overlay.show{ opacity:1; visibility:visible; }
+
+.material-symbols-rounded{ font-size:22px; color:#FC3588; }
+/* Pastikan ini ada di CSS kamu untuk menangani warna dinamis */
+.text-love { color: #E20785 !important; border-color: #E20785 !important; }
+.text-dream { color: #00A4A5 !important; border-color: #00A4A5 !important; }
+.text-passion { color: #F69220 !important; border-color: #F69220 !important; }
+.text-trainee { color: #C47878 !important; border-color: #C47878 !important; }
+.text-virtual { color: #3D6CFF !important; border-color: #3D6CFF !important; }
+
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="hamburger" id="hamburger" onclick="toggleSidebar()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-title">Member JKT48</div>
+</div>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">JKT48</div>
+  <a href="schedule.html"><span class="material-symbols-rounded">calendar_month</span>Schedule</a>
+  <a href="anggota.html"><span class="material-symbols-rounded">groups</span>Member</a>
+  <a href="setlist.html"><span class="material-symbols-rounded">queue_music</span>Setlist</a>
+  <a href="single.html"><span class="material-symbols-rounded">album</span>Single</a>
+  <a href="spv.html"><span class="material-symbols-rounded">smart_display</span>SPV</a>
+</div>
+
+<div class="container">
+  <div class="page-title">Detail Member</div>
+  
+  <div class="team-dropdown" id="teamDropdown">
+    <div class="dropdown-selected" id="dropdownSelected">
+      <span id="selectedText">Pilih Member...</span>
+      <svg class="arrow" viewBox="0 0 24 24">
+        <path d="M6 9L12 15L18 9" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="dropdown-menu" id="dropdownMenu"></div>
+  </div>  
+
+  <div class="profile-card">
+    <div class="line"></div>
+    <div class="card">
+      <div class="card-outline" id="cardOutline"></div>
+      <div class="img-wrapper">
+          <img id="memberPhoto" class="member" alt="">
+      </div>
+      <div id="memberName"></div>
+    </div>
+
+    <div class="member-label">JKT48 ✦</div>
+    <div class="member-name">-</div>
+    <div class="line"></div>
+
+    <div class="info-grid">
+      <div class="info-item">
+          <div class="icon-box"><span class="material-icons">calendar_month</span></div>
+          <div>
+              <div class="info-title">Tanggal Lahir :</div>
+              <div class="info-value birthDate">-</div>
+          </div>
+      </div>
+      <div class="info-item">
+          <div class="icon-box"><span class="material-icons">stars</span></div>
+          <div>
+              <div class="info-title">Horoskop :</div>
+              <div class="info-value horoscope">-</div>
+          </div>
+      </div>
+      <div class="info-item">
+          <div class="icon-box"><span class="material-icons">height</span></div>
+          <div>
+              <div class="info-title">Tinggi :</div>
+              <div class="info-value height">-</div>
+          </div>
+      </div>
+      <div class="info-item">
+          <div class="icon-box"><span class="material-icons">groups</span></div>
+          <div>
+              <div class="info-title">Tim :</div>
+              <div class="info-value team">-</div>
+          </div>
+      </div>
+      <div class="info-item">
+          <div class="icon-box"><span class="material-icons">bloodtype</span></div>
+          <div>
+              <div class="info-title">Golongan Darah :</div>
+              <div class="info-value bloodType">-</div>
+          </div>
+      </div>
+      <div class="info-item">
+          <div class="icon-box"><span class="material-icons">badge</span></div>
+          <div>
+              <div class="info-title">Nama Panggung :</div>
+              <div class="info-value nickname">-</div>
+          </div>
+      </div>
+    </div>
+    
+    <div class="line"></div>
+    <div class="section-title">Jikoshokai :</div>
+    <div class="jikoshokai">
+        <span class="quote-mark open">“</span>-<span class="quote-mark close">”</span>
+    </div>
+
+    <div class="section-title">Senbatsu Participate :</div>
+    <div class="senbatsu-wrapper" id="senbatsuWrapper"></div>
+  </div>
+</div>
+
+<footer class="footer">
+    <p>
+        Copyright © 2026 JKT48 Operation Team<br>
+        (PT. Indonesia Musik Nusantara) All Rights Reserved
+    </p>
+</footer>
+
+<script src="anggota.js"></script>
+<script src="biodata.js"></script>
+<script>
+// 1. Fungsi Umum & Data Mapping
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("show");
+  document.getElementById("menuOverlay").classList.toggle("show");
+  document.getElementById("hamburger").classList.toggle("active");
+}
+
+function getQuery(name){ return new URLSearchParams(window.location.search).get(name); }
+const memberName = getQuery("name") || "";
+
+const teamMap = { all: "Semua Member", love: "Team Love", dream: "Team Dream", passion: "Team Passion", trainee: "Trainee", virtual: "JKT48 Virtual" };
+const teamColorMap = { love: "#E20785", dream: "#00A4A5", passion: "#F69220", trainee: "#C47878", virtual: "#3D6CFF", all: "#E20514" };
+
+const bloodMap = { 1: "A", 2: "B", 3: "AB", 4: "O", "A":"A", "B":"B", "AB":"AB", "O":"O" };
+const horoMap = { 1: "Aries", 2: "Taurus", 3: "Gemini", 4: "Cancer", 5: "Leo", 6: "Virgo", 7: "Libra", 8: "Scorpio", 9: "Sagitarius", 10: "Capricorn", 11: "Aquarius", 12: "Pisces" };
+
+// 2. Render Dropdown
+const dropdownMenu = document.getElementById("dropdownMenu");
+const dropdownSelected = document.getElementById("dropdownSelected");
+const selectedText = document.getElementById("selectedText");
+
+if(typeof members !== 'undefined' && dropdownMenu) {
+  const groups = { all: [], love: [], dream: [], passion: [], trainee: [], virtual: [] };
+  members.forEach(m => {
+    groups.all.push(m);
+    if(groups[m.team]) groups[m.team].push(m);
+  });
+
+  Object.keys(groups).forEach(key => {
+    if(groups[key].length === 0) return;
+    groups[key].sort((a, b) => a.name.localeCompare(b.name));
+
+    const groupDiv = document.createElement("div");
+    groupDiv.className = "team-group";
+    groupDiv.innerHTML = `<div class="team-header ${key}"><span>${teamMap[key]}</span><div class="team-arrow"><svg viewBox="0 0 24 24"><path d="M6 9L12 15L18 9" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></div>`;
+    
+    const preview = document.createElement("div");
+    preview.className = "member-preview";
+    
+    groups[key].forEach(m => {
+      const option = document.createElement("div");
+      option.className = `member-option ${key}-item`;
+      option.textContent = m.name;
+
+      // LOGIKA WARNA DIPASANG DI SINI
+      if(m.name.trim().toLowerCase() === memberName.trim().toLowerCase()) {
+        const color = teamColorMap[m.team] || "#E20514";
+        option.style.color = color;
+        option.style.fontWeight = "bold";
+        option.style.borderBottom = `2px solid ${color}`;
+        // Otomatis buka grup tim yang terpilih
+        groupDiv.classList.add("open");
+      }
+
+      option.onclick = (e) => { e.stopPropagation(); window.location.href = `?name=${encodeURIComponent(m.name)}`; };
+      preview.appendChild(option);
+    });
+
+    groupDiv.querySelector('.team-header').onclick = (e) => { 
+        e.stopPropagation(); 
+        document.querySelectorAll(".team-group").forEach(g => g.classList.remove("open"));
+        groupDiv.classList.toggle("open"); 
+    };
+    groupDiv.appendChild(preview);
+    dropdownMenu.appendChild(groupDiv);
+  });
+}
+
+// 3. Fungsi Klik
+document.addEventListener("click", (e) => {
+  const dropdown = document.getElementById("teamDropdown");
+  if (!dropdown.contains(e.target)) dropdown.classList.remove("open");
+});
+
+document.getElementById("teamDropdown").onclick = (e) => { 
+  e.stopPropagation(); 
+  document.getElementById("teamDropdown").classList.toggle("open"); 
+};
+
+// 4. Update Detail
+const member = members?.find(m => m.name.trim().toLowerCase() === memberName.trim().toLowerCase());
+if(member) {
+  const color = teamColorMap[member.team] || "#E20514";
+  document.querySelector(".member-name").textContent = member.name;
+  document.querySelector(".member-name").style.color = color;
+  document.getElementById("cardOutline").style.borderColor = color;
+  selectedText.textContent = member.name;
+  selectedText.style.color = color;
+
+  const img = document.getElementById("memberPhoto");
+  img.src = `/${member.folder || 'Asset'}/${member.name.replace(/\s+/g, "_")}.jpg`;
+  img.onerror = () => img.src = "/Asset/no-image.jpg";
+
+  const bio = biodata?.find(b => b.name.trim().toLowerCase() === member.name.trim().toLowerCase());
+  if(bio){
+    document.querySelector(".birthDate").textContent = bio.birthDate || "-";
+    document.querySelector(".height").textContent = bio.height || "-";
+    document.querySelector(".nickname").textContent = bio.nickname || "-";
+    document.querySelector(".team").textContent = teamMap[member.team] || "-";
+    document.querySelector(".bloodType").textContent = bloodMap[bio.bloodType] || bio.bloodType || "-";
+    document.querySelector(".horoscope").textContent = horoMap[bio.horoscope] || bio.horoscope || "-";
+    document.querySelector(".jikoshokai").innerHTML = `<span class="quote-mark open">“</span>${bio.jikoshokai || "-"}<span class="quote-mark close">”</span>`;
+    
+    const wrap = document.getElementById("senbatsuWrapper");
+    if(wrap) {
+       wrap.innerHTML = "";
+       if(bio.senbatsu && bio.senbatsu.length > 0) {
+         const list = Array.isArray(bio.senbatsu) ? bio.senbatsu : String(bio.senbatsu).split("\n");
+         list.forEach(l => {
+           const lagu = l.trim();
+           if(!lagu) return;
+           const card = document.createElement("div"); 
+           card.className = "senbatsu-card";
+           card.innerHTML = `<img src="/Single/${lagu.replace(/\s+/g, "_").toLowerCase()}.jpg" onerror="this.src='/Asset/no-image.jpg'">`;
+           wrap.appendChild(card);
+         });
+       } else {
+         wrap.innerHTML = "<p style='grid-column: span 3; text-align:center; padding:10px; font-size:14px; color:#888;'>Belum mengikuti senbatsu</p>";
+       }
+    }
+  }
+}
+</script>
+
+<script>
+// ... (Bagian atas kode tetap seperti yang sebelumnya)
+
+// 1. Logika Klik di luar untuk menutup drop-down
+document.addEventListener("click", (e) => {
+  const dropdown = document.getElementById("teamDropdown");
+  // Jika klik dilakukan di luar elemen dropdown, maka tutup
+  if (!dropdown.contains(e.target)) {
+    dropdown.classList.remove("open");
+  }
+});
+
+// 2. Fungsi Klik di dalam box untuk membuka/menutup
+document.getElementById("teamDropdown").onclick = (e) => { 
+  e.stopPropagation(); 
+  document.getElementById("teamDropdown").classList.toggle("open"); 
+};
+
+// ... (Sisa kode rendering detail member tetap di paling bawah)
+</script>
+
+
+</body>
+</html>

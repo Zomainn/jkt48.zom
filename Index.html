@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" />
+
+<title>Member Grid</title>
+
+<style>
+
+*{
+  -webkit-tap-highlight-color: transparent;
+}
+
+@font-face{
+  font-family:'Rutan';
+  src:url('/fonts/RutanTrial-DemiBold-uploaded-63b6277f18e27.otf') format('opentype');
+}
+
+@font-face{
+  font-family:'RutanRegular';
+  src:url('/fonts/RutanTrial-Regular-uploaded-63b62780047fd.otf') format('opentype');
+}
+
+
+
+body{
+  margin:0;
+  background:#white;
+  font-family:sans-serif;
+  box-sizing:border-box;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:50px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:rgba(255,255,255,.92);
+
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+
+  border-bottom:1px solid rgba(0,0,0,.05);
+
+  box-shadow:
+    0 4px 18px rgba(0,0,0,.04);
+
+  z-index:1000;
+}
+
+.nav-title{
+  font-family:'Rutan';
+  font-size:19px;
+  letter-spacing:.3px;
+
+  background:linear-gradient(
+    90deg,
+    #FC3588
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+/* ================= TEAM FILTER ================= */
+
+.team-section{
+  padding-top:70px;
+  text-align:center;
+}
+
+.team-title-small{
+  font-size:13px;
+  color:#444;
+  margin-bottom:-1px;
+  font-family:'Rutan';
+}
+
+.team-title{
+    font-size:24px;
+    font-family:'Rutan';
+    font-weight:700;
+    margin-top:-5px;
+    margin-bottom:15px;
+    background:linear-gradient(90deg,#FC3588,#FF7729);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+/* ================= ANIMASI HEADER ================= */
+
+.team-title-small,
+.team-title,
+.team-dropdown{
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp .7s ease forwards;
+}
+
+.team-title-small{
+  animation-delay:.1s;
+}
+
+.team-title{
+  animation-delay:.1s;
+}
+
+.team-dropdown{
+  animation-delay:.45s;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+
+
+.container{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+
+  padding:10px 20px 20px;
+}
+.container.virtual-mode{
+  padding-bottom:190px!important;
+}
+.row{
+  display:flex;
+  gap:15px;
+  margin-bottom:8px;
+}
+
+
+.card{
+  position:relative;
+
+  flex:0 0 calc(33.33% - 10px);
+
+  aspect-ratio:256 / 361;
+
+  overflow:visible;
+  cursor:pointer;
+
+  opacity:0;
+
+  animation:cardReveal .5s ease forwards;
+
+  transition:
+    transform .15s ease,
+    filter .15s ease,
+    box-shadow .15s ease;
+}
+
+@keyframes cardReveal{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.card:active{
+
+  filter:brightness(.92);
+
+}
+
+.card:active{
+  transform:scale(.95);
+}
+.card{
+  transition:
+    transform .12s ease,
+    filter .12s ease;
+}
+
+.card:active{
+  transform:scale(.98);
+  filter:brightness(.95);
+}
+/* wrapper */
+.img-wrapper{
+  position:absolute;
+  inset:0;
+}
+
+.img-wrapper::after{
+  content:"";
+  position:absolute;
+
+  top:6%;
+  left:5%;
+
+  width:89%;
+  height:90%;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0),
+      rgba(255,255,255,.22),
+      rgba(255,255,255,0)
+    );
+
+  opacity:0;
+  transition:.25s ease;
+
+  pointer-events:none;
+  z-index:2;
+}
+
+.card:active .img-wrapper::after{
+  opacity:1;
+}
+
+/* outline */
+.card-outline{
+  position:absolute;
+
+  top:-1px;
+  left:-4px;
+  right:-4px;
+  bottom:-1px;
+
+  border:1px solid #ff4d4d;
+
+  z-index:0;
+  pointer-events:none;
+}
+
+.member{
+  position:absolute;
+
+  top:6%;
+  left:5%;
+
+  width:89%;
+  height:90%;
+
+  object-fit:cover;
+
+  z-index:1;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+
+  left:5%;
+  bottom:5%;
+
+  width:89%;
+  height:20%;
+
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.85),
+    rgba(0,0,0,0)
+  );
+
+  z-index:3;
+  pointer-events:none;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:url("/Asset/border.png")
+             center center / 100% 95% no-repeat;
+
+  z-index:4;
+  pointer-events:none;
+}
+
+.name{
+  position:absolute;
+
+  bottom:9%;
+  left:9%;
+  right:15%;
+
+  text-align:left;
+
+  color:white;
+  font-size:9px;
+  font-family:'Rutan';
+  font-weight:600;
+
+  line-height:9px;
+
+  z-index:5;
+
+  text-shadow:
+    0 1px 2px rgba(0,0,0,.6);
+}
+
+
+
+
+
+
+.team-dropdown{
+  width:90%;
+  margin:0 auto 5px;
+  position:relative;
+  text-align:left;
+}
+
+.dropdown-selected{
+  background:#fff;
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+
+  height:40px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 16px;
+
+  font-size:15px;
+  font-family:'RutanRegular';
+
+  color:#E20514;
+
+  cursor:pointer;
+
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+
+  transition:.3s ease;
+}
+
+.dropdown-selected:active{
+  transform:scale(.98);
+}
+
+.arrow{
+  width:24px;
+  height:24px;
+  color:#999;
+  transition:.35s ease;
+}
+
+.team-dropdown.open .arrow{
+  transform:rotate(180deg);
+}
+
+.dropdown-menu{
+  max-height:0;
+  overflow:hidden;
+
+  opacity:0;
+
+  margin-top:8px;
+
+  background:#fff;
+
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+
+  box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+  transition:
+    max-height .45s ease,
+    opacity .3s ease;
+}
+
+.team-dropdown.open .dropdown-menu{
+  max-height:500px;
+  opacity:1;
+}
+
+.dropdown-item{
+  height:45px;
+
+  display:flex;
+  align-items:center;
+
+  padding:0 16px;
+
+  font-size:14px;
+  font-family:'RutanRegular';
+
+  border-left:0 solid transparent;
+
+  transition:all .25s ease;
+}
+
+.dropdown-item:not(:last-child){
+  border-bottom:1px solid #f1f1f1;
+}
+
+.dropdown-item[data-team="all"]{
+  color:#E20514;
+}
+
+.dropdown-item.love{
+  color:#E20785;
+}
+
+.dropdown-item.dream{
+  color:#00A4A5;
+}
+
+.dropdown-item.passion{
+  color:#F69220;
+}
+
+.dropdown-item.trainee{
+  color:#C47878;
+}
+
+.dropdown-item.virtual{
+  color:#3D6CFF;
+}
+
+.dropdown-item:hover{
+  background:#f8f8f8;
+}
+
+.dropdown-item.active{
+  border-left:5px solid currentColor;
+}
+
+.dropdown-item[data-team="all"].active{
+  background:rgba(226,5,20,.10);
+}
+
+.dropdown-item.love.active{
+  background:rgba(226,7,133,.10);
+}
+
+.dropdown-item.dream.active{
+  background:rgba(0,164,165,.10);
+}
+
+.dropdown-item.passion.active{
+  background:rgba(246,146,32,.10);
+}
+
+.dropdown-item.trainee.active{
+  background:rgba(196,120,120,.12);
+}
+
+.dropdown-item.virtual.active{
+  background:rgba(61,108,255,.10);
+}
+/* ================= FOOTER ================= */
+
+.footer{
+  margin-top:10px;
+  padding:20px;
+
+  background:#f3f3f3;
+
+  text-align:center;
+
+  border-top:1px solid rgba(0,0,0,.08);
+
+  box-shadow:
+    0 -10px 30px rgba(0,0,0,.15);
+}
+
+.footer p{
+  margin:0;
+
+  font-family:'RutanRegular';
+  font-size:12px;
+  font-weight:300;
+
+  color:#111;
+
+  line-height:1.5;
+}
+.hamburger{
+  position:absolute;
+  left:15px;
+
+  width:30px;
+  height:24px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+
+  cursor:pointer;
+  z-index:1001;
+}
+
+.hamburger span{
+  width:100%;
+  height:3px;
+
+  background:linear-gradient(
+    90deg,
+    #FC3588,
+    #FF7729
+  );
+
+  border-radius:50px;
+
+  transition:.35s ease;
+}
+
+/* Animasi jadi X */
+
+.hamburger.active span:nth-child(1){
+  transform:
+    translateY(10px)
+    rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2){
+  opacity:0;
+  transform:scale(0);
+}
+
+.hamburger.active span:nth-child(3){
+  transform:
+    translateY(-10px)
+    rotate(-45deg);
+}
+.sidebar{
+  position:fixed;
+  top:50px;
+  left:0;
+
+  width:240px;
+  height:calc(100vh - 50px);
+
+  background:#fff;
+
+  transform:translateX(-100%);
+  transition:
+    transform .45s cubic-bezier(.22,.61,.36,1);
+
+  z-index:999;
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,.12);
+}
+
+.sidebar.show{
+  transform:translateX(0);
+}
+.sidebar.show{
+  left:0;
+}
+.sidebar-header{
+  padding:8px 20px;
+
+  font-family:'Rutan';
+  font-size:20px;
+
+  background:linear-gradient(
+    90deg,
+    #FC3588,
+    #FF7729
+  );
+
+  color:white;
+}
+
+.sidebar a{
+  text-decoration:none;
+
+  padding:18px 22px;
+
+  color:#333;
+
+  font-family:'RutanRegular';
+  font-size:15px;
+
+  opacity:0;
+  transform:translateX(-20px);
+
+  transition:
+    .4s ease;
+
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.sidebar.show a{
+  opacity:1;
+  transform:translateX(0);
+}
+.sidebar a{
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  padding:18px 22px;
+
+  color:#333;
+  text-decoration:none;
+
+  transition:
+    background .25s ease,
+    transform .2s ease,
+    padding-left .25s ease;
+}
+
+.sidebar a:active{
+  transform:scale(.98);
+}
+
+.sidebar a:hover{
+  background:rgba(252,53,136,.06);
+  padding-left:28px;
+}
+.sidebar a{
+  opacity:0;
+  transform:translateX(-25px);
+}
+
+.sidebar.show a{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.sidebar.show a:nth-child(2){
+  transition-delay:.05s;
+}
+
+.sidebar.show a:nth-child(3){
+  transition-delay:.10s;
+}
+
+.sidebar.show a:nth-child(4){
+  transition-delay:.15s;
+}
+
+.sidebar.show a:nth-child(5){
+  transition-delay:.20s;
+}
+
+.sidebar.show a:nth-child(6){
+  transition-delay:.25s;
+}
+.sidebar a:hover{
+  padding-left:28px;
+  color:#FC3588;
+  background:rgba(252,53,136,.06);
+}
+.menu-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.35);
+
+  backdrop-filter:blur(2px);
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:.35s ease;
+
+  z-index:998;
+}
+
+.menu-overlay.show{
+  opacity:1;
+  visibility:visible;
+}
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.material-symbols-rounded{
+  font-size:22px;
+  color:#FC3588;
+}
+.navbar{
+  position:fixed;
+}
+.team-title-small,
+.team-title,
+.team-dropdown{
+  opacity:0;
+  transform:translateY(25px);
+}
+
+body.loaded .team-title-small{
+  animation:fadeUp .6s ease forwards;
+}
+
+body.loaded .team-title{
+  animation:fadeUp .6s ease .15s forwards;
+}
+
+body.loaded .team-dropdown{
+  animation:fadeUp .6s ease .3s forwards;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.hamburger{
+  position:absolute;
+  top:13px;
+  left:15px;
+}
+.sidebar a::after{
+  content:"";
+  position:absolute;
+
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+  background:rgba(252,53,136,.18);
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+
+  pointer-events:none;
+}
+
+.sidebar a:active::after{
+  animation:ripple .6s ease-out;
+}
+
+@keyframes ripple{
+  from{
+    transform:translate(-50%,-50%) scale(0);
+    opacity:.7;
+  }
+
+  to{
+    transform:translate(-50%,-50%) scale(30);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="navbar">
+
+  <div class="hamburger"
+       id="hamburger"
+       onclick="toggleSidebar()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="nav-title">
+    Member JKT48
+  </div>
+
+</div>
+
+<div class="menu-overlay"
+     id="menuOverlay"
+     onclick="toggleSidebar()">
+</div>
+
+<div class="sidebar" id="sidebar">
+
+  <div class="sidebar-header">
+    JKT48
+  </div>
+
+  <a href="schedule.html">
+    <span class="material-symbols-rounded">
+      calendar_month
+    </span>
+    Schedule
+  </a>
+
+  <a href="Index.html">
+    <span class="material-symbols-rounded">
+      groups
+    </span>
+    Member
+  </a>
+
+  <a href="setlist.html">
+    <span class="material-symbols-rounded">
+      queue_music
+    </span>
+    Setlist
+  </a>
+
+  <a href="single.html">
+    <span class="material-symbols-rounded">
+      album
+    </span>
+    Single
+  </a>
+
+  <a href="spv.html">
+    <span class="material-symbols-rounded">
+      smart_display
+    </span>
+    SPV
+  </a>
+
+</div>
+
+<!-- FILTER TEAM -->
+<div class="team-section">
+
+  <div class="team-title-small">PROFIL LENGKAP</div>
+  <div class="team-title">Member JKT48</div>
+  
+<div class="team-dropdown">
+
+  <div class="dropdown-selected" id="dropdownSelected">
+    <span id="selectedText">Semua Member</span>
+
+    <svg class="arrow" viewBox="0 0 24 24">
+      <path d="M6 9L12 15L18 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="dropdown-menu" id="dropdownMenu">
+
+    <div class="dropdown-item active"
+         data-team="all">
+      Semua Member
+    </div>
+
+    <div class="dropdown-item love"
+         data-team="love">
+      Team Love
+    </div>
+
+    <div class="dropdown-item dream"
+         data-team="dream">
+      Team Dream
+    </div>
+
+    <div class="dropdown-item passion"
+         data-team="passion">
+      Team Passion
+    </div>
+
+    <div class="dropdown-item trainee"
+         data-team="trainee">
+      Trainee
+    </div>
+
+    <div class="dropdown-item virtual"
+         data-team="virtual">
+      JKT48 Virtual
+    </div>
+
+  </div>
+
+</div>  
+  
+<!-- CONTAINER -->
+<div class="container" id="memberContainer"></div>
+
+<footer class="footer">
+  <p>
+    Copyright © 2026 JKT48 Operation Team<br>
+    (PT. Indonesia Musik Nusantara) All Rights Reserved
+  </p>
+</footer>
+<!-- JS -->
+<script src="Anggota.js" defer></script>
+
+<script>
+// ambil semua tombol
+const teamButtons = document.querySelectorAll(".team-btn");
+
+// klik tombol
+teamButtons.forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    // hapus active semua tombol
+    teamButtons.forEach(b => {
+      b.classList.remove("active");
+    });
+
+    // tambahkan active ke tombol yang diklik
+    btn.classList.add("active");
+
+  });
+
+});
+</script>
+<script>
+const dropdown = document.querySelector(".team-dropdown");
+const selected = document.getElementById("dropdownSelected");
+const selectedText = document.getElementById("selectedText");
+const items = document.querySelectorAll(".dropdown-item");
+
+selected.addEventListener("click", () => {
+  dropdown.classList.toggle("open");
+});
+
+items.forEach(item => {
+
+  item.addEventListener("click", () => {
+
+    selectedText.textContent = item.textContent;
+
+    const warna = getComputedStyle(item).color;
+
+    selectedText.style.color = warna;
+
+    selected.style.borderColor = warna;
+
+    selected.style.boxShadow =
+      `0 0 0 1px ${warna}20,
+       0 4px 12px ${warna}25`;
+
+    dropdown.classList.remove("open");
+
+    items.forEach(i => {
+      i.classList.remove("active");
+    });
+
+    item.classList.add("active");
+
+    const team = item.getAttribute("data-team");
+
+    if(typeof filterMembers === "function"){
+      filterMembers(team);
+    }
+
+  });
+
+});
+</script>
+<script>
+function toggleSidebar(){
+
+  document
+    .getElementById("sidebar")
+    .classList
+    .toggle("show");
+
+  document
+    .getElementById("menuOverlay")
+    .classList
+    .toggle("show");
+
+  document
+    .getElementById("hamburger")
+    .classList
+    .toggle("active");
+}
+</script>
+<script>
+window.addEventListener("load", () => {
+  document.body.classList.add("loaded");
+});
+</script>
+</body>
+</html>
